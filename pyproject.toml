@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rmb"
+version = "0.1.0"
+description = "Развлекательный терминальный пылесос-пародия на rm в духе sl"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+license = { text = "MIT" }
+keywords = ["cli", "terminal", "roomba", "sl", "ascii-art", "uv"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Terminals",
+  "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/livvyy/rmb"
+Repository = "https://github.com/livvyy/rmb"
+
+[project.scripts]
+rmb = "rmb.cli:main"
+
+[tool.hatch.version]
+path = "src/rmb/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rmb"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/rmb",
+  "tests",
+  "README.md",
+  "SPECS.md",
+  "AGENTS.md",
+  "pyproject.toml",
+  "uv.lock",
+  ".python-version",
+]
