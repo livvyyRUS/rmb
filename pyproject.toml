@@ -21,8 +21,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/livvyy/rmb"
-Repository = "https://github.com/livvyy/rmb"
+Homepage = "https://github.com/livvyyRUS/rmb"
+Repository = "https://github.com/livvyyRUS/rmb"
 
 [project.scripts]
 rmb = "rmb.cli:main"
