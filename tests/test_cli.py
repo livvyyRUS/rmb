@@ -46,6 +46,16 @@ class CliTests(unittest.TestCase):
 
         self.assertEqual(config.unknown, ("--whatever", "-x", "positional"))
 
+    def test_cat_flag_forces_cat_easter_egg(self) -> None:
+        config = parse_config(["--cat"])
+
+        self.assertTrue(config.cat)
+
+    def test_cat_flag_defaults_to_false(self) -> None:
+        config = parse_config([])
+
+        self.assertFalse(config.cat)
+
     def test_panic_trigger_tokens(self) -> None:
         for token in ("-rf", "-fr", "/", "--no-preserve-root", "prod"):
             with self.subTest(token=token):
