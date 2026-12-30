@@ -34,6 +34,7 @@ class CliConfig:
     quiet: bool
     allow_interrupt: bool
     panic: bool
+    cat: bool
     unknown: tuple[str, ...]
 
 
@@ -84,6 +85,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="разрешить выход по первому Ctrl+C",
     )
     parser.add_argument(
+        "--cat",
+        action="store_true",
+        help="гарантированно показать пасхалку «кот на пылесосе»",
+    )
+    parser.add_argument(
         "-v",
         "--version",
         action="version",
@@ -111,6 +117,7 @@ def parse_config(argv: Sequence[str] | None = None) -> CliConfig:
         quiet=args.quiet,
         allow_interrupt=args.allow_interrupt,
         panic=has_panic_trigger(raw),
+        cat=args.cat,
         unknown=tuple(unknown),
     )
 
@@ -180,6 +187,7 @@ def run_animation(config: CliConfig) -> int:
         turbo=config.turbo,
         panic=config.panic,
         quiet=config.quiet,
+        force_cat=config.cat,
     )
     controller = InterruptController(allow_interrupt=config.allow_interrupt)
 
