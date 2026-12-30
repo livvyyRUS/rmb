@@ -92,4 +92,4 @@ uv tool install --editable .
 - `src/rmb/sprites.py` — ASCII-арт робота и кота;
 - `src/rmb/quotes.py` — банк реплик.
 
-См. также `SPECS.md`.
+См. также `SPEC.md`.
