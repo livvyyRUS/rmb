@@ -11,10 +11,10 @@ from .sprites import (
     BONK_TEXT,
     CAT_SPRITE_KIND,
     DEFAULT_SPRITE_KIND,
-    ROBOT_WIDTH,
     RobotState,
     get_sprite_lines,
     sprite_height,
+    sprite_width,
 )
 
 
@@ -115,7 +115,7 @@ class RoombaEngine:
             self.is_cat = bool(force_cat)
 
         self.sprite_kind = CAT_SPRITE_KIND if self.is_cat else DEFAULT_SPRITE_KIND
-        self.sprite_width = ROBOT_WIDTH
+        self.sprite_width = sprite_width(self.sprite_kind)
         self.sprite_height = sprite_height(self.sprite_kind)
 
         self.x = 0.0
@@ -309,7 +309,7 @@ class RoombaEngine:
         if len(reachable) < min(15, len(available)):
             reachable = available
 
-        count = min(self._rng.randint(15, 30), len(reachable))
+        count = min(self._rng.randint(30, 50), len(reachable))
         chosen = self._rng.sample(reachable, count)
         self._dust = [
             Dust(x=x, y=y, symbol=self._rng.choice(self.DUST_SYMBOLS))

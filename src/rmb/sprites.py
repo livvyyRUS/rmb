@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from enum import Enum
 
-ROBOT_WIDTH = 9
-ROBOT_HEIGHT = 3
+ROBOT_WIDTH = 15
+ROBOT_HEIGHT = 5
+CAT_WIDTH = 9
 CAT_HEIGHT = 5
 
 DEFAULT_SPRITE_KIND = "robot"
@@ -14,9 +15,11 @@ EYE_TOKEN = "[o_o]"
 BONK_TEXT = "*bonk*"
 
 ROBOT_LINES: tuple[str, ...] = (
-    " .-----. ",
-    "| [o_o] |",
-    " '=(=)= '",
+    "  .---------.  ",
+    " /           \\ ",
+    "|    [o_o]    |",
+    " \\   =(=)=   / ",
+    "  '---------'  ",
 )
 
 CAT_LINES: tuple[str, ...] = (
@@ -69,6 +72,5 @@ def state_color(state: RobotState) -> str:
 
 
 def sprite_width(kind: str) -> int:
-    """Ширина спрайта; оба варианта имеют ширину 9 символов."""
-    del kind
-    return ROBOT_WIDTH
+    """Ширина спрайта для указанного типа персонажа."""
+    return CAT_WIDTH if kind == CAT_SPRITE_KIND else ROBOT_WIDTH

@@ -18,8 +18,8 @@ class EngineTests(unittest.TestCase):
 
     def test_dust_generation_uses_allowed_symbols(self) -> None:
         engine = self.make_engine()
-        self.assertGreaterEqual(len(engine.dust), 15)
-        self.assertLessEqual(len(engine.dust), 30)
+        self.assertGreaterEqual(len(engine.dust), 30)
+        self.assertLessEqual(len(engine.dust), 50)
         allowed = set(RoombaEngine.DUST_SYMBOLS)
         self.assertTrue(all(particle.symbol in allowed for particle in engine.dust))
         self.assertTrue(
@@ -188,7 +188,7 @@ class EngineTests(unittest.TestCase):
         robot = self.make_engine(force_cat=False)
         cat = self.make_engine(force_cat=True)
 
-        self.assertEqual(len(robot.frame().sprite_lines), 3)
+        self.assertEqual(len(robot.frame().sprite_lines), 5)
         self.assertEqual(len(cat.frame().sprite_lines), 5)
         self.assertEqual(cat.frame().sprite_kind, "cat")
 
@@ -201,9 +201,9 @@ class EngineTests(unittest.TestCase):
             rng=random.Random(1),
         )
 
-        first = engine.frame().sprite_lines[1]
+        first = engine.frame().sprite_lines[2]
         engine.tick(0.13)
-        second = engine.frame().sprite_lines[1]
+        second = engine.frame().sprite_lines[2]
 
         self.assertNotEqual(first, second)
 
